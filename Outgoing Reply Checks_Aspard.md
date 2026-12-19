@@ -128,7 +128,7 @@ Alex taps **Why is this risky?** → system shows a short example and, if availa
 
 **Pain points addressed:** not knowing what counts as "personal info"; fear of being judged; having to ask someone every time.
 
-AI prompts:
+**AI prompts:**
 Under Design Safestep app
 Prompt 1: Design a mobile web app (390 × 844 frames) called "SafeStep" for adults with intellectual disabilities (PWIDs) to stay safe from online scams, plus a separate view for their trusted supporter. 
 Accessibility rules for EVERY screen: - One main task per screen. Max 3 buttons on a screen. - Body text 18px minimum, buttons 48px tall minimum, full-width primary button. - Plain, short sentences (Grade 3–4 reading level). No jargon, no blaming words. - Use icons + text labels together, never icon-only. - Risk colours: green = OK, amber = "Pause and read". Do NOT use red alarms. - Always show a "Back" link top-left and a "Home" icon in a bottom nav. - Bottom nav: Home, Check, Ask for help, My stuff. Main user: Alex (PWID). Supporter: Mei.
@@ -313,3 +313,7 @@ Annotations: Kept all screens that includes ONLY my features, removed everything
 
 Feature 2 Fixed Prompt: Keep the buttons for the removed features just ensure it is unlinked since the pages are my teammate's role
 Annotations: Readded the buttons that linked to the other features. Kept everything else. 
+
+Fixing missing copy screen:
+Prompt: For ONLY THIS SECTION ITSELF (Feature 2), WITHOUT AFFECTING THE OTHERS WIREFRAME. Help me link the A14b and A14 screens to their duplicate copy screens; when I click "Copy" in the screens it brings me to their respective duplicate screens however with the temporary popup "Copied to clipboard". ONLY AFFECT THE MENTIONED SCREENS AND NOTHING ELSE.
+Annotations: It added the proper links between the correct screens, however had to manually configure some settings like the delay time for the flow the screens to be more consistent and feel more natural.
