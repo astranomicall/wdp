@@ -6,6 +6,16 @@
 **Feature:** Incoming Message and Link Safety Checks
 
 ---
+## Business Needs Addressed
+
+| ID | Business Need | How SafeStep Addresses It | Use Case |
+|---|---|---|---|
+| BN1 | Reduce exposure to scams and financial exploitation. | Identify warning signs and introduce protective friction before users act. | UC-01, UC-02 |
+| BN2 | Support users with different cognitive and literacy abilities. | Provide simple language, Read aloud, image input and guided questions. | UC-01, UC-02 |
+| BN3 | Promote independent decision-making while allowing optional support. | Provide actionable guidance and allow users to decide when to seek help. | UC-01, UC-02 |
+| BN4 | Support users who cannot provide the original message. | Allow users to assess situations through step-by-step questions without submitting the original content. | UC-02 |
+| BN5 | Maintain privacy and user control over personal information. | Allow users to privately save, review, edit and delete their checks. | UC-03 |
+| BN6 | Improve awareness of common manipulation techniques. | Explain specific warning signs and their potential consequences to support future recognition. | UC-01, UC-02 |
 
 ## 1. UC-01 — Check an Incoming Message or Link
 
