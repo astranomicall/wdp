@@ -213,6 +213,35 @@ Additional design considerations:
 - **Error recovery** — Retained input and reversible actions reduce unnecessary repetition.
 - **Autonomy and privacy** — Alex decides whether to save, leave or request help.
 
+### Screen Mapping
+
+Select a screen name to open its Figma frame. Flow IDs refer to the use case in each row. T numbers refer to the walkthrough checks in Section 6. Branching questions link to representative screens.
+
+| Use case | Flow or test | Figma screens |
+|---|---|---|
+| UC-01 | M1–M3 | [Shared Home](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12189) · [Message input](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12236) |
+| UC-01 | M4–M8, A2, A8–A10, T1 | [High risk and recovery guidance](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12301) |
+| UC-01 | A1 | [Image selection](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-15471) · [Screenshot review](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-15512) · [QR code review](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-15557) |
+| UC-01 | A3–A4 | [Medium risk](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-14775) · [No warning detected](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12904) |
+| UC-01 | A5–A7 | [Dangerous link](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12764) · [Unknown link with installation request](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12832) · [Trusted link](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-15666) |
+| UC-01 | T2–T4 | [Home address request](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-14133) · [Friendship pressure](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16098) · [Account closure threat](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16215) |
+| UC-01 | T5–T7 | [Application installation](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12832) · [No warning detected](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12904) · [Prize fee](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-14909) |
+| UC-01 | E1–E2 | [Empty input](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12966) · [Unreadable QR code](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-15891) |
+| UC-01 | E3–E5 | [Check failed](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-13034) · [Website check incomplete](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-15848) · [Save failed](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-13077) |
+| UC-02 | M1–M3, A1–A2, E1 | [Situation selection](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16663) · [Call — money](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17294) |
+| UC-02 | M4–M8, A12–A14 | [Wait before sending money](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16686) |
+| UC-02 | A3–A5 | [Call — code or password](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17318) · [Call — callback number](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17342) · [Call — pressure to stay](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17886) |
+| UC-02 | A3–A5 results | [Keep your code private](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16796) · [Use a trusted number](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17718) · [End the call](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17773) |
+| UC-02 | A6–A7, A11 | [Shopping — outside payment](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17533) · [Shopping — payment before delivery](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17603) · [Shopping — urgency](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17580) |
+| UC-02 | A8–A9 | [Do not pay outside the app](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17016) · [Keep payment in the app](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17074) · [Check before paying](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17129) · [Take time before paying](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17184) |
+| UC-02 | A10 questions | [Other — money](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17414) · [Other — code or password](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17437) · [Other — installation](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17461) |
+| UC-02 | A10 installation results | [Pause before installing](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16851) · [Uncertain installation](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16961) |
+| UC-02 | E2–E3 | [Risk unclear](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-16906) · [All answers No](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-17239) |
+| UC-03 | M1–M4 | [High risk and recovery guidance](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12301) · [My checks after saving](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12378) · [Saved details](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12500) |
+| UC-03 | M5–M7, A1 | [Edit message](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12581) · [Recheck result](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12621) · [Updated saved details](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-13258) |
+| UC-03 | M8–M9, A2–A3 | [Delete confirmation](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12683) · [No saved checks](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-12728) |
+| UC-03 | E1–E3 | [Save failed](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-13077) · [Update failure](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-13151) · [Delete failure](https://www.figma.com/design/1CvBhfWt7NF7cJOiuCTB2D/Check?node-id=1-13210) |
+
 ---
 
 ## 5. AI Collaboration Record
