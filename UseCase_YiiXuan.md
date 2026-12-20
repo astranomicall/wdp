@@ -252,16 +252,9 @@ Both checkers support persons with intellectual disabilities (PWID) in making sa
 - Two examples originally lacked private saving.
   - All seven now offer the same saving option.
 
-### Potential Usability Concerns
-
-- Alex may consider calling the unfamiliar number if Daniel does not answer.
-- Waiting alone may not reduce Alex's anxiety or emotional pressure.
-- Alex may hesitate to ask Mei for help because he does not want to disturb her.
-- The current guidance may need clearer instructions on what to do if identity verification fails.
 
 ### Evidence and limits as of 13 December 2026
 
 - An AI-assisted review checked screen text and navigation destinations.
-- It confirmed the shopping shortcut and the trusted-list result.
 - It did not test live scanning, private storage, audio or every possible path.
 - A student role-play cannot establish usability for people with intellectual disabilities.
