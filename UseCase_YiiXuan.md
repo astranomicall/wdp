@@ -265,8 +265,3 @@ Both checkers support persons with intellectual disabilities (PWID) in making sa
 - It confirmed the shopping shortcut and the trusted-list result.
 - It did not test live scanning, private storage, audio or every possible path.
 - A student role-play cannot establish usability for people with intellectual disabilities.
-- An AI-assisted review checked screen text and navigation destinations.
-- It confirmed the shopping shortcut and the trusted-list result.
-- It did not test live scanning, private storage, audio or every possible path.
-- A student role-play cannot establish usability for people with intellectual disabilities.
-
