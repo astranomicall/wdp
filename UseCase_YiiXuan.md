@@ -17,18 +17,25 @@ Yii Xuan - Member 1 - Week 9 - UC-01
 
 1. Alex selects Check a message I got.
 2. He types or pastes the message, reviews it and selects Check.
-3. SafeStep shows the warning first.
+3. SafeStep shows the protective warning first.
 
    > 🔴 **HIGH RISK — Wait before sending money.**
-   > Call the person using a number you already had.
 
-4. It reassures him that it is OK to check before helping someone.
-5. It highlights two parts of the message.
+4. It provides emotional reassurance.
+
+   > It's OK to check before helping someone.
+
+5. It recommends a safe next step.
+
+   > Call the person using a number you already had.
+   > Don't have it? Ask someone you trust.
+
+6. It highlights two parts of the message.
    - "I changed my number" means someone could be pretending to be Daniel.
    - "Send me $50" means Alex could lose money if he pays the wrong person.
-6. Alex decides to call Daniel using a number he already had.
-7. If he has no known number, he can select Ask for help.
-8. Alex selects Close without saving and returns Home.
+7. Alex decides to call Daniel using a number he already had.
+8. If he has no known number, he can select Ask for help.
+9. Alex selects Close without saving and returns Home.
    - **No new record is created and nothing is shared.**
 
 
@@ -76,7 +83,7 @@ Yii Xuan - Member 1 - Week 9 - UC-01
   - The link checker did not respond. Keep the address visible.
   - Offer Try again, Edit link or Home.
 
-### Check step by step
+### Check step by step (Guided Checker)
 
 - Alex starts from Home if he cannot share or remember the exact message.
 - He chooses a situation and answers one question at a time.
@@ -134,7 +141,7 @@ Yii Xuan - Member 1 - Week 9 - UC-01
 
 - If any answer was I'm not sure, offer help.
 - If every answer was No, explain that this does not guarantee safety.
-- Each result gives an action, reassurance, a next step and reasons.
+- Each result gives a protective action, reassurance, a next step and reasons.
 - Alex can ask for help, go back, start again or return Home.
 
 ### Private checks (CRUD)
@@ -191,8 +198,28 @@ Yii Xuan - Member 1 - Week 9 - UC-01
 
 ## 6. DESIGN DECISIONS AND WALKTHROUGH CHECKS
 
+### 6.1 Design Rationale — Message Checker & Guided Checker
+
+Both checkers support persons with intellectual disabilities (PWID) in making safer decisions independently.
+
+**Result presentation follows a deliberate sequence.**
+
+1. **Pause first (Protective friction)** — Encourages Alex to pause before taking a potentially harmful action.
+2. **Emotional reassurance (Empathy)** — Helps reduce potential guilt or anxiety about questioning someone he trusts.
+3. **What to do next (Actionable guidance)** — Provides a practical action before detailed explanations to reduce cognitive load.
+4. **Explain why (Understanding)** — Connects warning signs to possible consequences to help Alex recognise similar risks in future.
+
+**Additional design considerations**
+
+- **Guided questions** — Presents one question at a time, allows uncertainty and stops unnecessary questions to reduce mental effort.
+- **Accessibility** — Uses simple language, symbols and Read aloud to support different reading abilities.
+- **Error recovery** — Preserves input and allows corrections so Alex does not need to start again unnecessarily.
+- **Autonomy and privacy** — Allows Alex to decide whether to seek help, save or leave without sharing.
+
+### 6.2 Walkthrough Checks
+
 - Alex may feel rushed.
-  - Show the protective action first, followed by reassurance and reasons.
+  - Show the protective action first, followed by reassurance, guidance and reasons.
   - On Daniel's result, check that both phrases and consequences are visible.
 - Alex needs to recognise the result without relying on colour.
   - Pair symbols with words in the black-and-white design.
@@ -200,6 +227,10 @@ Yii Xuan - Member 1 - Week 9 - UC-01
   - Try a screenshot and a QR code. Change the image without opening a link.
 - Alex may need more time to read.
   - Use short explanations. Test the pause and continue controls.
+- Alex may be unsure when answering guided questions.
+  - Select I'm not sure and check that uncertainty is considered.
+  - Change an earlier answer and check that outdated answers are ignored.
+  - Check that questions stop once a result is reached.
 - Alex may want help without sharing the message.
   - Check that the recipient and message fields are blank. Go back to the result.
 - Alex needs control over what he saves.
@@ -221,15 +252,19 @@ Yii Xuan - Member 1 - Week 9 - UC-01
 - Two examples originally lacked private saving.
   - All seven now offer the same saving option.
 
-### Potential Usability Concerns 
+### Potential Usability Concerns
 
 - Alex may consider calling the unfamiliar number if Daniel does not answer.
-- Waiting alone may not reduce Alex’s anxiety or emotional pressure.
+- Waiting alone may not reduce Alex's anxiety or emotional pressure.
 - Alex may hesitate to ask Mei for help because he does not want to disturb her.
-- The current guidance may need clearer instructions on what to do if identity verification fails..
+- The current guidance may need clearer instructions on what to do if identity verification fails.
 
 ### Evidence and limits as of 13 December 2026
 
+- An AI-assisted review checked screen text and navigation destinations.
+- It confirmed the shopping shortcut and the trusted-list result.
+- It did not test live scanning, private storage, audio or every possible path.
+- A student role-play cannot establish usability for people with intellectual disabilities.
 - An AI-assisted review checked screen text and navigation destinations.
 - It confirmed the shopping shortcut and the trusted-list result.
 - It did not test live scanning, private storage, audio or every possible path.
