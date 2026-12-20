@@ -1,260 +1,487 @@
-# SafeStep • Check an incoming message or link
-Yii Xuan - Member 1 - Week 9 - UC-01
+# SafeStep — Message Checker & Guided Checker
 
+**Student:** Yii Xuan  
+**Member:** 1  
+**Week:** 9  
+**Feature:** Incoming Message and Link Safety Checks
 
-## 1. ALEX'S GOAL
+---
 
-- Alex has an intellectual disability. He wants to help his friend Daniel.
-- He receives a message from an unfamiliar number.
-- "It's Daniel. I changed my number. Can you send me $50?"
-- Alex wants to know what to check before paying.
-- SafeStep can flag warning signs. It cannot confirm who sent the message.
-- Alex is signed in and starts on Home. He does not need a supporter.
-- **SafeStep checks only what Alex submits.**
+## 1. UC-01 — Check an Incoming Message or Link
 
+**Actor:** Alex (Person with Intellectual Disabilities)
 
-## 2. MAIN JOURNEY
+**Goal:** Identify warning signs in a received message or link before taking action.
 
-1. Alex selects Check a message I got.
-2. He types or pastes the message, reviews it and selects Check.
-3. SafeStep shows the protective warning first.
+**Preconditions:**
 
-   > 🔴 **HIGH RISK — Wait before sending money.**
+- Alex has received a message, link, screenshot or QR code.
+- Alex has access to SafeStep.
+- Alex can perform a check without signing in.
+- A supporter is not required.
 
-4. It provides emotional reassurance.
+**Scenario:**
 
-   > It's OK to check before helping someone.
+Alex receives a message from an unfamiliar number.
 
-5. It recommends a safe next step.
+> "It's Daniel. I changed my number. Can you send me $50?"
 
-   > Call the person using a number you already had.
-   > Don't have it? Ask someone you trust.
+Alex wants to help his friend but is unsure whether the request is genuine.
 
-6. It highlights two parts of the message.
-   - "I changed my number" means someone could be pretending to be Daniel.
-   - "Send me $50" means Alex could lose money if he pays the wrong person.
-7. Alex decides to call Daniel using a number he already had.
-8. If he has no known number, he can select Ask for help.
-9. Alex selects Close without saving and returns Home.
-   - **No new record is created and nothing is shared.**
+### 1.1 Main Flow
 
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| M1 | Alex selects Check a message I got. | Display the message input screen. |
+| M2 | Alex types or pastes the message. | Display the submitted content for review. |
+| M3 | Alex selects Check. | Analyse the submitted content for warning signs. |
+| M4 | A changed number and payment request are detected. | Display High risk — Wait before sending money. |
+| M5 | The warning is displayed. | Reassure Alex that it is OK to check before helping someone. |
+| M6 | Guidance is presented. | Recommend calling the person using a number Alex already had. |
+| M7 | Warning signs are explained. | Highlight the changed number and payment request with their possible consequences. |
+| M8 | Alex selects Close without saving. | Return Home without creating a saved record or sharing information. |
 
-## 3. OTHER CHOICES
+### 1.2 Alternative Flow
 
-### Ask for help
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| A1 | Alex selects Add an image. | Allow a screenshot or QR code to be submitted for review. |
+| A2 | Alex selects Read aloud. | Provide reading, pause and continue controls. |
+| A3 | Alex submits a changed-number message without a payment request. | Display Medium risk and recommend verifying the sender. |
+| A4 | Alex submits a message with no detected warning signs. | Explain that no warning signs were detected and safety is not guaranteed. |
+| A5 | Alex submits a dangerous website. | Advise Alex to leave it closed and find the official website separately. |
+| A6 | Alex submits an unknown website. | Explain the uncertainty and recommend asking for help. |
+| A7 | Alex submits a trusted website. | Explain that the website is recognised while retaining any separate message warnings. |
+| A8 | Alex selects Ask for help. | Open Feature 4 without automatically sharing the message. |
+| A9 | Alex selects Save privately. | Request sign-in if necessary and save the check in My checks. |
+| A10 | Alex has already sent money. | Provide immediate help-seeking guidance. |
 
-- Feature 4 opens with no recipient selected and no message copied.
-- Alex can choose Mei or find independent help.
-- Feature 4 handles consent, review and sending.
-- Back returns to the result.
+### 1.3 Exception Flow
 
-### Add an image
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| E1 | Alex selects Check with empty input. | Highlight the input field and request content. |
+| E2 | The submitted QR code is unreadable. | Request a clearer image. |
+| E3 | The message check fails. | Retain the input and offer Try again or Edit text. |
+| E4 | The website checker fails. | Display Check incomplete and offer recovery options. |
+| E5 | Saving fails. | Display an error and allow Alex to retry or exit. |
 
-- Alex selects Add an image and chooses a screenshot or QR code.
-- SafeStep shows the extracted message or website address for review.
-- Alex can choose another image or select Check.
-- **SafeStep never opens the link automatically.**
+### 1.4 Postconditions
 
-### Read aloud
+- Alex receives a result and recommended next steps after a successful check.
+- No submitted link is automatically opened.
+- No information is shared without Alex's decision.
+- A record is created only if Alex successfully saves the check.
+- SafeStep does not confirm the sender's identity.
 
-- Alex can select Read aloud, Pause reading and Continue reading.
-- The prototype simulates these controls without playing audio.
+---
 
-### Check a link
+## 2. UC-02 — Check a Situation Step by Step
 
-- Alex can type or paste an address into the message box and select Check.
-- The same rules apply to an address read from a QR code.
-- Keep the address visible and inactive.
-- Assess the website and the message separately.
+**Actor:** Alex (Person with Intellectual Disabilities)
 
-#### Possible link results
+**Goal:** Identify possible warning signs when Alex cannot provide or remember the exact message.
 
-- **Dangerous website**
-  - Tell Alex to leave it closed. Explain how he could lose private information.
-  - Suggest finding the official website separately.
-- **Unknown link**
-  - The check finished, but SafeStep could not confirm the site is trustworthy.
-  - Leave it closed and ask for help.
-  - An urgent installation request still shows High risk for the message.
-- **Trusted list**
-  - Tell Alex the address is on the list. Ask if it is the site he expected.
-  - This does not verify the sender or remove other warnings.
-- **Check incomplete**
-  - The link checker did not respond. Keep the address visible.
-  - Offer Try again, Edit link or Home.
+**Preconditions:**
 
-### Check step by step (Guided Checker)
+- Alex has experienced a situation that makes him uncertain.
+- Alex has access to SafeStep.
+- Alex does not need to provide the original message.
+- Signing in and having a supporter are not required.
 
-- Alex starts from Home if he cannot share or remember the exact message.
-- He chooses a situation and answers one question at a time.
-- He can answer Yes, No or I'm not sure.
-- He can see his progress, hear questions read aloud or go back.
-- Short examples explain unfamiliar words.
-- If Alex changes an answer, use only answers from the corrected path.
-- **Stop asking questions as soon as a rule gives a result.**
+**Scenario:**
 
-#### Phone call or voice message
+Alex receives a phone call asking him to send money. After the call ends, he opens SafeStep to check what happened.
 
-1. Did they ask for money?
-   - Yes → 🔴 **High risk. Wait before sending money.**
-2. Did they ask for a login code or password?
-   - Yes ends the questions. Tell Alex to keep the code or password private.
-3. Did they give Alex a number to call back?
-4. Did they pressure him to stay on the line?
+### 2.1 Main Flow
 
-- For questions 1 and 2, continue after No or I'm not sure.
-- Remember any uncertainty for the final result.
-- If they gave a number, advise Alex to use a number he already trusts.
-- If they also pressured him to stay on the line, explain both warning signs.
-- If there was only pressure to stay on the line, say he can end the call.
-- If neither sign is confirmed, use the fallback below.
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| M1 | Alex selects Check step by step. | Display available situations. |
+| M2 | Alex selects Phone call or voice message. | Display the relevant guided questions. |
+| M3 | Alex views the first question. | Ask whether someone requested money, with a short example. |
+| M4 | Alex selects Yes. | Stop unnecessary questions and display High risk. |
+| M5 | The result is displayed. | Advise Alex to wait before sending money. |
+| M6 | The warning is presented. | Provide emotional reassurance and a practical next step. |
+| M7 | Alex reviews the explanation. | Explain why the request could be risky. |
+| M8 | Alex selects Home. | Return to the Home screen. |
 
-#### Shopping
+### 2.2 Alternative Flow
 
-1. Did they ask Alex to pay outside the shopping app?
-   - If Yes, **skip question 2** and go straight to question 3.
-   - If No or I'm not sure, ask question 2.
-2. Did they ask him to pay before delivery?
-3. Did they ask him to pay immediately?
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| A1 | Alex selects No. | Continue to the next relevant question. |
+| A2 | Alex selects I'm not sure. | Retain the uncertainty and continue where required. |
+| A3 | Alex reports a request for a password or login code. | Stop questioning and advise him to keep it private. |
+| A4 | Alex reports an unfamiliar callback number. | Recommend using a previously trusted number. |
+| A5 | Alex reports pressure to remain on a call. | Explain that he can end the call. |
+| A6 | Alex selects Shopping. | Ask shopping-related questions. |
+| A7 | Alex reports payment outside the shopping app. | Skip the payment-before-delivery question and check urgency. |
+| A8 | Alex confirms outside payment and urgency. | Display High risk and advise against payment outside the app. |
+| A9 | Alex reports a non-urgent shopping concern. | Display relevant caution and payment guidance. |
+| A10 | Alex selects Something else. | Ask about money, passwords and unfamiliar applications. |
+| A11 | Alex changes an earlier answer. | Recalculate the result using only the corrected path. |
+| A12 | Alex selects Read aloud. | Provide reading controls. |
+| A13 | Alex selects Ask for help. | Open Feature 4. |
+| A14 | Alex selects Start again. | Restart the guided check. |
 
-**Use the first shopping rule that matches.**
+### 2.3 Exception and Fallback Flow
 
-- Outside the app and immediate payment
-  - 🔴 **High risk.** Explain both signs and tell Alex not to pay outside the app.
-- Outside the app with no confirmed urgency
-  - 🟠 **Caution.** Keep payment in the app.
-- Immediate payment without a confirmed request to pay outside the app
-  - 🟠 **Caution.** Take time before paying.
-- Payment before delivery with no confirmed urgency
-  - 🟠 **Caution.** Check whether the app can refund Alex if the item never arrives.
-- Otherwise, use the fallback below.
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| E1 | Alex cannot confidently answer a question. | Allow I'm not sure without forcing a Yes or No answer. |
+| E2 | No earlier rule matches and uncertainty remains. | Explain the uncertainty and recommend seeking help. |
+| E3 | All answers are No. | Explain that no warning signs were identified but safety is not guaranteed. |
 
-#### Something else
+### 2.4 Postconditions
 
-1. Ask about money and then codes or passwords, as in the phone call route.
-2. If neither answer is Yes, ask whether someone wanted Alex to install an app.
-   - Yes gives a caution to wait before installing.
-   - I'm not sure gives an unclear result. Wait before downloading and ask for help.
-   - No leads to the fallback below.
+- Alex receives guidance based on his answers.
+- Uncertainty is considered when determining the result.
+- Unnecessary questions stop once sufficient information is available.
+- Alex can independently decide whether to seek further help.
 
-#### Fallback when no earlier rule gives a result
+---
 
-- If any answer was I'm not sure, offer help.
-- If every answer was No, explain that this does not guarantee safety.
-- Each result gives a protective action, reassurance, a next step and reasons.
-- Alex can ask for help, go back, start again or return Home.
+## 3. UC-03 — Manage Saved Checks (CRUD)
 
-### Private checks (CRUD)
+**Actor:** Alex
 
-- **Create**
-  - Save privately stores Alex's submitted content and result in My checks.
-  - Show Check saved only after the save succeeds.
-- **Read**
-  - Alex opens My checks to review his message, warning signs and advice.
-- **Update**
-  - Alex selects Edit and check again and removes the $50 request.
-  - The risk changes from **High to Medium**. Only the changed number remains flagged.
-  - Save changes updates the same record. Cancel keeps the original.
-- **Delete**
-  - Keep check cancels the deletion.
-  - Delete removes the selected check and its findings.
-  - Show an empty list if no checks remain.
+**Goal:** Save, review, correct or remove previously checked messages.
 
+**Preconditions:**
 
-## 4. FIGMA DEMONSTRATION
+- Alex is signed in.
+- A completed check is available for saving.
+- An existing saved check is required for reading, updating or deleting.
 
-- Try an example simulates typing or editing in the prototype.
-- The web app lets Alex enter his own content without this menu.
+### 3.1 Main Flow
 
-### Seven examples and expected responses
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| M1 | Alex selects Save privately. | Create a private record containing the submitted content and result. |
+| M2 | Saving succeeds. | Display Check saved. |
+| M3 | Alex opens My checks. | Display his saved checks. |
+| M4 | Alex selects a saved check. | Display the original message, warning signs and advice. |
+| M5 | Alex selects Edit and check again. | Display the existing message for editing. |
+| M6 | Alex removes the $50 request and checks again. | Recalculate the risk from High to Medium. |
+| M7 | Alex selects Save changes. | Update the existing record. |
+| M8 | Alex selects Delete check. | Display a confirmation screen. |
+| M9 | Alex confirms Delete. | Remove the selected record and its findings. |
 
-1. Daniel changes his number and asks for $50.
-   - Wait and verify using a number Alex already knows.
-2. "Don't tell anyone. Send me your home address."
-   - Keep your address private. You can still ask for help.
-3. "If you are really my friend, send me $50."
-   - You do not have to pay to prove you are a friend.
-4. Someone threatens to close Alex's account and includes a dangerous link.
-   - Leave the link closed. Check the official app separately.
-5. Someone tells Alex to install an app immediately.
-   - Wait before installing. Show Unknown link separately.
-6. "Lunch at 12?"
-   - No warning detected. Safety is not guaranteed.
-7. Someone asks Alex to pay $10 to collect a prize.
-   - Check the offer first. Alex could pay and receive nothing.
+### 3.2 Alternative Flow
 
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| A1 | Alex cancels editing. | Keep the original record unchanged. |
+| A2 | Alex selects Keep check. | Cancel deletion and retain the record. |
+| A3 | No saved checks remain. | Display the empty state. |
 
-## 5. EXCEPTIONS AND RECOVERY
+### 3.3 Exception Flow
 
-- Empty input prompts Alex to add content.
-- An unreadable QR code prompts him to choose a clearer picture.
-- "Lunch cost $50" and "Don't send me $50" trigger no payment warning.
-- Keep any separate warning about a changed number.
-- If a check fails, keep the input and offer retry or edit.
-- If the link checker fails, show Check incomplete.
-- Show save and update errors at the top with retry and exit options.
-- **A failed update or deletion leaves the previous record intact.**
+| **ID** | **Trigger** | **System response** |
+| ------ | ----------- | ------------------- |
+| E1 | Saving fails. | Display an error without showing false confirmation. |
+| E2 | Updating fails. | Retain the original record and offer retry. |
+| E3 | Deletion fails. | Retain the existing record and offer retry. |
 
+### 3.4 Postconditions
 
-## 6. DESIGN DECISIONS AND WALKTHROUGH CHECKS
+- Successful changes are reflected in My checks.
+- Cancelled or failed updates leave the original record intact.
+- Saved checks remain private to Alex.
 
-### 6.1 Design Rationale — Message Checker & Guided Checker
+---
 
-Both checkers support persons with intellectual disabilities (PWID) in making safer decisions independently.
+## 4. Design Rationale
 
-**Result presentation follows a deliberate sequence.**
+### Message Checker & Guided Checker
+
+Both checkers support PWID in making safer decisions independently.
+
+The result screen follows a deliberate sequence.
 
 1. **Pause first (Protective friction)** — Encourages Alex to pause before taking a potentially harmful action.
-2. **Emotional reassurance (Empathy)** — Helps reduce potential guilt or anxiety about questioning someone he trusts.
+2. **Emotional reassurance (Empathy)** — Addresses potential guilt or anxiety about questioning someone he trusts.
 3. **What to do next (Actionable guidance)** — Provides a practical action before detailed explanations to reduce cognitive load.
-4. **Explain why (Understanding)** — Connects warning signs to possible consequences to help Alex recognise similar risks in future.
+4. **Explain why (Understanding)** — Connects warning signs to possible consequences and supports future recognition.
 
-**Additional design considerations**
+Additional design considerations:
 
-- **Guided questions** — Presents one question at a time, allows uncertainty and stops unnecessary questions to reduce mental effort.
-- **Accessibility** — Uses simple language, symbols and Read aloud to support different reading abilities.
-- **Error recovery** — Preserves input and allows corrections so Alex does not need to start again unnecessarily.
-- **Autonomy and privacy** — Allows Alex to decide whether to seek help, save or leave without sharing.
+- **Guided questions** — One question at a time with examples and an uncertainty option.
+- **Accessibility** — Simple language, symbols and Read aloud support different reading abilities.
+- **Consistency** — Both checkers use a familiar result layout.
+- **Error recovery** — Retained input and reversible actions reduce unnecessary repetition.
+- **Autonomy and privacy** — Alex decides whether to save, leave or request help.
 
-### 6.2 Walkthrough Checks
+---
 
-- Alex may feel rushed.
-  - Show the protective action first, followed by reassurance, guidance and reasons.
-  - On Daniel's result, check that both phrases and consequences are visible.
-- Alex needs to recognise the result without relying on colour.
-  - Pair symbols with words in the black-and-white design.
-- Alex may struggle to copy a message.
-  - Try a screenshot and a QR code. Change the image without opening a link.
-- Alex may need more time to read.
-  - Use short explanations. Test the pause and continue controls.
-- Alex may be unsure when answering guided questions.
-  - Select I'm not sure and check that uncertainty is considered.
-  - Change an earlier answer and check that outdated answers are ignored.
-  - Check that questions stop once a result is reached.
-- Alex may want help without sharing the message.
-  - Check that the recipient and message fields are blank. Go back to the result.
-- Alex needs control over what he saves.
-  - Check that all seven results offer saving, help and closing.
-  - Save each example and reopen it in My checks.
-  - Repeat with Close without saving and check that no new record appears.
-- Alex may make a mistake while editing or deleting.
-  - Remove the payment request, cancel and reopen the original.
-  - Repeat with Save changes. Test Keep check before confirming deletion.
+## 5. AI Collaboration Record
 
+**AI tools:** ChatGPT and Figma AI
 
-## 7. AI COLLABORATION AND REVIEW
+**Student responsibility:** Define requirements, review suggestions, identify problems and decide which changes to accept.
 
-- ChatGPT helped draft the use case, suggest wording, edit Figma and compare results.
-- The earlier warning said someone was asking for money.
-  - The revised warning tells Alex to wait before sending money.
-- The earlier explanation repeated the $50 request.
-  - The revision explains how Alex could lose money.
-- Two examples originally lacked private saving.
-  - All seven now offer the same saving option.
+The following prompts are selected from previous interactions.
+Original excerpts retain the student's wording. Reconstructed prompts
+summarise earlier instructions where the full wording was unavailable.
 
+### 5.1 AI-Assisted Design Prompts
 
-### Evidence and limits as of 13 December 2026
+These prompts were used to create or modify the prototype.
 
-- An AI-assisted review checked screen text and navigation destinations.
-- It did not test live scanning, private storage, audio or every possible path.
-- A student role-play cannot establish usability for people with intellectual disabilities.
+#### D1 — Shared starting point
+
+**Student prompt (original):**
+
+> Why seperate starting point, I want same starting point,but prob different input for the text field,so its easier for a clickable prototype
+
+**Design decision:**
+
+Use a shared starting point with different example inputs to simplify the clickable demonstration.
+
+#### D2 — Low-fidelity wireframe
+
+**Student prompt (original):**
+
+> Make the wireframe black and white color
+
+**Design decision:**
+
+Use a black-and-white wireframe and communicate risk through symbols and words.
+
+#### D3 — Message input and accessibility
+
+**Student prompt (reconstructed):**
+
+> Allow Alex to type or paste a message, add an image or QR code and use Read aloud.
+
+**Design decision:**
+
+Support users with different reading abilities and difficulties copying messages.
+
+#### D4 — Risk communication
+
+**Student prompt (reconstructed):**
+
+> Show the protective warning first, followed by emotional reassurance, what the user can do and why the message is risky.
+
+**Design decision:**
+
+Prioritise immediate safety guidance while acknowledging emotional pressure.
+
+#### D5 — Differentiating website results
+
+**Student prompt (original excerpt):**
+
+> Change the link word to make it noticible Like a safe link, unknown link, and a dangerous link is easily differentiatable
+
+**Design decision:**
+
+Provide distinguishable website results and appropriate guidance for each classification.
+
+#### D6 — Guided Checker accessibility
+
+**Student prompt (reconstructed):**
+
+> Add short examples below unfamiliar questions for PWID. Use the same result layout as the Message Checker and include emotional reassurance.
+
+**Design decision:**
+
+Reduce misunderstanding and maintain consistency between both checking methods.
+
+#### D7 — Realistic phone-call scenario
+
+**Student prompt (original):**
+
+> The problem is i would not open scam app while calling, make it after he called
+
+**Design decision:**
+
+Allow Alex to review a suspicious interaction after the call has ended.
+
+#### D8 — Interface consistency
+
+**Student prompt (original):**
+
+> Do not create new flow,just join them together by buttons.
+
+**Design decision:**
+
+Connect existing features through consistent navigation without introducing unnecessary workflows.
+
+#### D9 — Private check management
+
+**Student prompt (reconstructed):**
+
+> Allow users to save, reopen, edit, recheck and delete their own checks.
+
+**Design decision:**
+
+Support independent record management and correction of mistakes.
+
+### 5.2 AI-Assisted Checking and Review Prompts
+
+These prompts were used to question AI-generated output, identify weaknesses and decide improvements.
+
+#### C1 — Missing risk classifications
+
+**Student prompt (original):**
+
+> How about the error high risk mid risk or low risk part,its not included in use case
+
+**Issue identified:**
+
+The earlier use case did not clearly explain different risk outcomes.
+
+**Student decision:**
+
+Include alternative outcomes and explain how the advice changes according to the detected warning signs.
+
+#### C2 — Incorrect identity assumptions
+
+**Student prompt (reconstructed):**
+
+> How does SafeStep know the sender is Daniel? What if someone is pretending to be him?
+
+**Issue identified:**
+
+Personalised guidance could incorrectly suggest that the sender's identity was verified.
+
+**Student decision:**
+
+Recommend contacting the person through a previously known number without confirming their identity.
+
+#### C3 — False positive payment warnings
+
+**Student prompt (reconstructed):**
+
+> What happens if someone says "Lunch cost $50" or "Don't send me money"?
+
+**Issue identified:**
+
+Detecting payment-related words alone could produce unnecessary warnings.
+
+**Student decision:**
+
+Consider the meaning of the message and distinguish payment requests from ordinary or negative statements.
+
+#### C4 — Unknown website classification
+
+**Student prompt (original):**
+
+> How about unknown links not found on urlhaus and google? Is it still classify as safe?
+
+**Issue identified:**
+
+An undetected website may still be dangerous.
+
+**Student decision:**
+
+Treat unknown websites cautiously and avoid guaranteeing safety.
+
+#### C5 — Guided Checker logic
+
+**Student prompt (original excerpt):**
+
+> can change prototype to reach this one,and check if any logical error
+
+**Issue identified:**
+
+Incorrect branching could introduce unnecessary questions or inconsistent results.
+
+**Student decision:**
+
+Review question order, early stopping, uncertainty handling and corrected answers.
+
+#### C6 — Excessive decision complexity
+
+**Student prompt (reconstructed):**
+
+> Would a second level of follow-up questions become too complicated for PWID?
+
+**Issue identified:**
+
+Deep decision trees could increase cognitive demand.
+
+**Student decision:**
+
+Keep follow-up guidance simple and avoid unnecessary branching.
+
+#### C7 — Business needs and independence
+
+**Student prompt (original):**
+
+> Does it Support different levels of independence, cognitive accessibility needs and changing support arrangements.
+
+**Issue reviewed:**
+
+Whether users with different support needs can complete the checking process.
+
+**Student decision:**
+
+Retain independent checking, optional assistance, accessible input methods and voluntary sharing.
+
+---
+
+## 6. Prototype Walkthrough Checks
+
+### 6.1 Message Checker
+
+| **ID** | **Test scenario** | **Expected result** |
+| ------ | ----------------- | ------------------- |
+| T1 | Daniel changes his number and requests $50. | High risk. Wait and verify using a known number. |
+| T2 | Someone requests Alex's home address. | Advise Alex to keep his address private. |
+| T3 | Someone pressures Alex using friendship. | Explain that friendship does not require payment. |
+| T4 | Someone threatens account closure with a dangerous link. | Leave the link closed and check the official website separately. |
+| T5 | Someone requests immediate app installation. | Wait before installing and display the website assessment separately. |
+| T6 | Alex receives a lunch invitation. | No warning detected. Safety is not guaranteed. |
+| T7 | Someone requests payment to collect a prize. | Explain the potential financial loss. |
+
+### 6.2 Guided Checker
+
+| **ID** | **Test scenario** | **Expected result** |
+| ------ | ----------------- | ------------------- |
+| T8 | Alex confirms a payment request during a previous call. | Display High risk immediately. |
+| T9 | Alex selects I'm not sure. | Retain uncertainty without forcing an answer. |
+| T10 | Alex confirms payment outside a shopping app. | Skip the unnecessary question and check urgency. |
+| T11 | Alex changes an earlier answer. | Ignore answers from the previous path. |
+| T12 | Alex answers No to every question. | Avoid guaranteeing safety. |
+
+### 6.3 CRUD and Recovery
+
+| **ID** | **Test scenario** | **Expected result** |
+| ------ | ----------------- | ------------------- |
+| T13 | Save and reopen a check. | Display the original content and result. |
+| T14 | Remove the payment request and recheck. | Risk changes from High to Medium. |
+| T15 | Cancel an update. | Original record remains unchanged. |
+| T16 | Select Keep check. | Deletion is cancelled. |
+| T17 | Confirm deletion. | Selected record is removed. |
+| T18 | Close without saving. | No new record is created. |
+| T19 | Submit empty input. | Display corrective guidance. |
+| T20 | Simulate a failed check. | Retain the input and offer recovery. |
+
+---
+
+## 7. Review and Limitations
+
+### Potential Usability Concerns
+
+**Message Checker**
+
+- Alex may still trust the unfamiliar sender despite the warning.
+- Alex may misunderstand No warning detected as a guarantee of safety.
+- Alex may be unsure what to do if the trusted contact does not answer.
+
+**Guided Checker**
+
+- Alex may struggle to select the correct situation.
+- Alex may misunderstand a question and receive an inaccurate result.
+- Alex may select No instead of I'm not sure to finish faster.
+
+### Prototype Limitations
+
+- Try an example is provided for prototype demonstration.
+- Read aloud controls are simulated without actual audio.
+- Live message analysis, website scanning and database persistence require implementation testing.
+- Walkthrough checks describe expected behaviour and do not establish successful usability testing.
+- AI-assisted review and student role-play cannot establish usability for PWID.
