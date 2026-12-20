@@ -54,7 +54,7 @@ Alex wants to help his friend but is unsure whether the request is genuine.
 | A7 | Alex submits a trusted website. | Explain that the website is recognised while retaining any separate message warnings. |
 | A8 | Alex selects Ask for help. | Open Feature 4 without automatically sharing the message. |
 | A9 | Alex selects Save privately. | Request sign-in if necessary and save the check in My checks. |
-| A10 | Alex has already sent money. | Provide immediate help-seeking guidance. |
+| A10 | A payment-related High risk result is displayed. | Display "Already sent money? Ask for help now." above the Ask for help button. |
 
 ### 1.3 Exception Flow
 
